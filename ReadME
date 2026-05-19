@@ -1,139 +1,314 @@
-# 🍽️ Karachi Dastarkhan — AI Restaurant Chatbot
+# 🍽️ Karachi Dastarkhan — AI Restaurant Waiter Chatbot
 
-## Ye kya hai?
-Ek complete AI waiter chatbot jo:
-- Gemini AI (FREE) use karta hai
-- Restaurant ka menu, rules, inventory janta hai
-- Urdu/English dono mein baat karta hai
-- Real waiter ki tarah orders handle karta hai
+An intelligent AI-powered restaurant waiter chatbot built using **Google Gemini AI**, **Flask**, and a modern **HTML/CSS/JS frontend**.
+
+The chatbot understands:
+
+* 🍛 Restaurant menu
+* 📦 Inventory & availability
+* 📜 Restaurant rules
+* 💬 Urdu + English conversations
+* 🧾 Customer orders like a real waiter
 
 ---
 
-## 📁 Project Structure
+# ✨ Features
 
-```
+* 🤖 Gemini AI integration (FREE API)
+* 🍽️ Smart restaurant waiter behavior
+* 📋 Dynamic menu system
+* ✅ Available / unavailable item handling
+* 🌟 Daily specials support
+* 💬 Urdu + English chatting
+* 🛵 Delivery & restaurant info support
+* 🧠 Conversation memory per user session
+* 🎨 Beautiful premium restaurant UI
+
+---
+
+# 📁 Project Structure
+
+```bash
 restaurant-chatbot/
+│
 ├── backend/
-│   ├── app.py              ← Flask server (run this)
-│   ├── chatbot.py          ← Gemini AI logic
-│   ├── restaurant_data.py  ← Menu + Rules (customize here)
-│   └── requirements.txt
+│   ├── app.py
+│   ├── chatbot.py
+│   ├── restaurant_data.py
+│   ├── requirements.txt
+│
 ├── frontend/
-│   └── index.html          ← Chat UI (browser mein open)
+│   └── index.html
+│
 └── README.md
 ```
 
 ---
 
-## 🚀 Setup (Step by Step)
+# 🚀 Installation & Setup
 
-### Step 1: Gemini API Key Lo (FREE)
-1. https://aistudio.google.com/app/apikey jayen
-2. "Create API Key" click karen
-3. Key copy karlen (looks like: `AIzaSy...`)
+## 1️⃣ Clone Repository
 
-### Step 2: Python Dependencies Install Karo
 ```bash
-cd backend
-pip install -r requirements.txt
-```
+git clone https://github.com/your-username/restaurant-chatbot.git
 
-### Step 3: API Key Set Karo
-**Option A - Environment Variable (Recommended):**
-```bash
-# Windows
-set GEMINI_API_KEY=AIzaSyYOUR_KEY_HERE
-
-# Mac/Linux
-export GEMINI_API_KEY=AIzaSyYOUR_KEY_HERE
+cd restaurant-chatbot
 ```
-
-**Option B - Direct mein (quick test ke liye):**
-chatbot.py mein line 18 pe:
-```python
-api_key = "AIzaSyYOUR_KEY_HERE"  # Apni real key yahan
-```
-
-### Step 4: Backend Start Karo
-```bash
-cd backend
-python app.py
-```
-Aapko ye dikhega:
-```
-✅ Server running on http://localhost:5000
-📋 Open frontend/index.html in browser
-```
-
-### Step 5: Frontend Open Karo
-`frontend/index.html` file browser mein open karo.
-(Double click ya drag to browser)
 
 ---
 
-## 🎨 Customize Karo
+# 🔑 Get Gemini API Key
 
-### Menu Change Karna
-`backend/restaurant_data.py` mein `MENU` dictionary edit karo:
-```python
-{"id": 1, "name": "Chicken Karahi", "price": 850, "available": True, "description": "..."}
+Go to:
+
+```bash
+https://aistudio.google.com/app/apikey
 ```
 
-### Rules Change Karna
-Usi file mein `RESTAURANT_RULES` string edit karo.
+* Click **Create API Key**
+* Copy your API key
 
-### Restaurant Info Change Karna
+Example:
+
+```bash
+AIzaSyXXXXXXXXXXXX
+```
+
+---
+
+# 📦 Install Dependencies
+
+Move to backend folder:
+
+```bash
+cd backend
+```
+
+Install packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# 🔐 Add Gemini API Key
+
+Open:
+
+```bash
+chatbot.py
+```
+
+Find:
+
 ```python
-RESTAURANT_INFO = {
-    "name": "Aapka Restaurant Naam",
-    "address": "Aapka Address",
-    ...
+api_key = ""
+```
+
+Replace with your real key:
+
+```python
+api_key = "YOUR_GEMINI_API_KEY"
+```
+
+---
+
+# ▶️ Run Backend Server
+
+Inside backend folder:
+
+```bash
+python app.py
+```
+
+You should see:
+
+```bash
+🍽️ Karachi Dastarkhan Chatbot Server starting...
+✅ Server running on http://localhost:5000
+```
+
+---
+
+# 🌐 Open Frontend
+
+Go to:
+
+```bash
+frontend/index.html
+```
+
+Open it in browser.
+
+OR use VS Code Live Server extension.
+
+---
+
+# 🧠 How It Works
+
+```text
+User Message
+     ↓
+Frontend (HTML/CSS/JS)
+     ↓
+Flask API
+     ↓
+Gemini AI
+     ↓
+Restaurant Rules + Menu + Inventory
+     ↓
+AI Response
+     ↓
+Frontend Chat UI
+```
+
+---
+
+# 🎨 Customization
+
+## 🍛 Change Menu
+
+Edit:
+
+```bash
+backend/restaurant_data.py
+```
+
+Example:
+
+```python
+{
+    "id": 1,
+    "name": "Chicken Karahi",
+    "price": 1200,
+    "available": True,
+    "description": "Traditional chicken karahi"
 }
 ```
 
 ---
 
-## 🧠 Ye AI Kaise Kaam Karta Hai?
+# 🌟 Add Today's Specials
 
-```
-User Message
-    ↓
-Flask API (/api/chat)
-    ↓
-chatbot.py: System Prompt banao (menu + rules + context)
-    ↓
-Gemini AI ko bhejo (poori history ke saath)
-    ↓
-AI response → Frontend pe show karo
+```python
+TODAYS_SPECIALS = [
+    "Mutton Biryani - Rs. 650",
+    "Buy 1 Get 1 Lassi"
+]
 ```
 
-**Key Concept - System Prompt Injection:**
-Har conversation ke start mein AI ko ye diya jaata hai:
-- Pura menu (with prices & availability)
-- Restaurant ke rules
-- Aaj ke specials
-- Inventory status
+---
 
-Is tarah AI "trained" feel karta hai ek specific restaurant ke liye.
+# 🏪 Change Restaurant Info
+
+```python
+RESTAURANT_INFO = {
+    "name": "Karachi Dastarkhan",
+    "address": "Clifton Karachi",
+    "phone": "+92-300-1234567"
+}
+```
 
 ---
 
-## 🔧 Tech Stack
-- **AI:** Google Gemini 1.5 Flash (FREE tier - 15 requests/minute)
-- **Backend:** Python + Flask
-- **Frontend:** Pure HTML/CSS/JS (no framework needed)
+# 🛠️ Tech Stack
+
+| Technology  | Usage                 |
+| ----------- | --------------------- |
+| Python      | Backend               |
+| Flask       | API Server            |
+| Gemini AI   | AI Chatbot            |
+| HTML/CSS/JS | Frontend              |
+| Flask-CORS  | Cross-Origin Requests |
 
 ---
 
-## ⚠️ Common Issues
+# 📌 API Endpoints
 
-**"API Key error"**
-→ Gemini key sahi set karo (Step 3 dekho)
-
-**"Connection refused" in browser**
-→ `python app.py` chala raha hai? Check karo
-
-**Slow responses**
-→ Free tier mein rate limit hai. Production ke liye paid plan lo.
+| Endpoint      | Method | Description         |
+| ------------- | ------ | ------------------- |
+| `/api/chat`   | POST   | Chat with AI waiter |
+| `/api/menu`   | GET    | Get menu            |
+| `/api/reset`  | POST   | Reset conversation  |
+| `/api/health` | GET    | Server health       |
 
 ---
+
+# ⚠️ Common Errors & Fixes
+
+## ❌ "System configuration issue"
+
+### Solution:
+
+Check your Gemini API key in `chatbot.py`
+
+---
+
+## ❌ "Server se connection nahi ho pa raha"
+
+### Solution:
+
+Run backend first:
+
+```bash
+python app.py
+```
+
+---
+
+## ❌ CORS Error
+
+### Solution:
+
+Ensure this exists in `app.py`
+
+```python
+from flask_cors import CORS
+CORS(app)
+```
+
+---
+
+# 📷 Preview
+
+## Main Features
+
+* Elegant dark restaurant theme
+* Animated chat interface
+* Sidebar specials section
+* Sliding menu panel
+* AI typing animation
+
+---
+
+# 💡 Future Improvements
+
+* 🧾 Real order management
+* 💳 Online payment integration
+* 📦 Database integration
+* 📱 Mobile app version
+* 🔔 Admin dashboard
+* 🍕 Multi-restaurant support
+
+---
+
+# 👨‍💻 Author
+
+Made with ❤️ using Gemini AI + Flask
+
+---
+
+# ⭐ Support
+
+If you like this project:
+
+* ⭐ Star the repository
+* 🍴 Fork the project
+* 🛠️ Improve & contribute
+
+---
+
+# 📜 License
+
+This project is open-source and free to use.
